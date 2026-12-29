@@ -46,6 +46,7 @@ import com.example.data.preferences.MonitorSettings
 import com.example.data.preferences.MonitorSettingsRepository
 import com.example.model.FloatingCorner
 import com.example.model.ScaleMode
+import com.example.model.normalizeStreamUrl
 import kotlin.math.roundToInt
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -480,7 +481,7 @@ class FloatingCameraService : Service() {
     currentUseTcp = useTcp
     setStatusIndicator("#F59E0B", "连接中...")
 
-    val cleanUrl = streamUrl.trim()
+    val cleanUrl = normalizeStreamUrl(streamUrl)
     val uri = runCatching { Uri.parse(cleanUrl) }.getOrNull()
     if (uri == null || cleanUrl.isBlank()) {
       setStatusIndicator("#EF4444", "流地址无效")

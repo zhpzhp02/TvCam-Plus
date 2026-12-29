@@ -76,6 +76,7 @@ import com.example.data.local.CameraEntity
 import com.example.model.ScaleMode
 import com.example.model.StreamStatus
 import com.example.model.deriveSubStreamUrl
+import com.example.model.normalizeStreamUrl
 import com.example.network.StreamFrameHub
 import com.example.network.StreamFrameSource
 import com.example.network.StreamRuntimeInfo
@@ -196,7 +197,7 @@ fun RtspStreamTile(
           if (playerRegistry != null) {
         // Registry keeps the player across grid re-layouts so switching 4↔9↔16
         // doesn't tear down and reconnect streams that stay in the live budget.
-            playerRegistry.obtain(camera.id, "$streamUrl|${camera.useTcp}|$preferSoftwareDecoding") {
+            playerRegistry.obtain(camera.id, "${normalizeStreamUrl(streamUrl)}|${camera.useTcp}|$preferSoftwareDecoding") {
               factory()
             }
       } else {
@@ -238,7 +239,7 @@ fun RtspStreamTile(
       delay(connectDelayMs)
       connectedOnce = true
     }
-    val cleanUrl = streamUrl.trim()
+    val cleanUrl = normalizeStreamUrl(streamUrl)
     val uri = runCatching { Uri.parse(cleanUrl) }.getOrNull()
     if (uri == null || cleanUrl.isBlank()) {
       status = StreamStatus.ERROR

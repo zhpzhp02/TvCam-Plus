@@ -36,6 +36,7 @@ import androidx.media3.ui.AspectRatioFrameLayout
 import androidx.media3.ui.PlayerView
 import com.example.R
 import com.example.data.local.CameraEntity
+import com.example.model.normalizeStreamUrl
 import com.example.model.StreamStatus
 import com.example.network.StreamFrameHub
 import com.example.network.StreamFrameSource
@@ -166,7 +167,7 @@ private fun HeadlessRtspPlayer(
   LaunchedEffect(player, streamUrl, camera.useTcp, retryNonce) {
     status = StreamStatus.CONNECTING
     errorText = null
-    val cleanUrl = streamUrl.trim()
+    val cleanUrl = normalizeStreamUrl(streamUrl)
     val uri = runCatching { Uri.parse(cleanUrl) }.getOrNull()
     if (uri == null || cleanUrl.isBlank()) {
       status = StreamStatus.ERROR

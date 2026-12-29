@@ -36,10 +36,13 @@ data class MonitorSettings(
   val updateMirrorPrefix: String = "",
   val updateAuthToken: String = "",
   val preferSubStreamInGrid: Boolean = true,
-  // TV hardware decoders expose ~2-4 concurrent instances; 15-camera grids rely on the
-  // H.264 software decoder (tinyCam does the same), with automatic HW fallback elsewhere.
-  val preferSoftwareDecodingInGrid: Boolean = true,
-  val gridUseSurfaceView: Boolean = false,
+  // Default to the TV's hardware decoder: software H.264 decoding on 4+ streams loaded
+  // the box (CPU saturation, stutter). Users whose TV only exposes 2-4 concurrent HW
+  // decoders can still opt into software decoding in Settings -> 码流与声音策略.
+  val preferSoftwareDecodingInGrid: Boolean = false,
+  // SurfaceView renders straight to the display surface (less composition overhead than
+  // TextureView in multi-tile grids); switches back to TextureView if a TV is incompatible.
+  val gridUseSurfaceView: Boolean = true,
   val gridLiveBudget: Int = 4,
   val gridRotateIntervalSec: Int = 15,
   val fullscreenAutoMainStream: Boolean = true,
@@ -104,8 +107,8 @@ class MonitorSettingsRepository(private val context: Context) {
         updateMirrorPrefix = prefs[Keys.UPDATE_MIRROR_PREFIX] ?: "",
         updateAuthToken = prefs[Keys.UPDATE_AUTH_TOKEN] ?: "",
         preferSubStreamInGrid = prefs[Keys.PREFER_SUB_STREAM_IN_GRID] ?: true,
-        preferSoftwareDecodingInGrid = prefs[Keys.PREFER_SOFTWARE_DECODING_IN_GRID] ?: true,
-        gridUseSurfaceView = prefs[Keys.GRID_USE_SURFACE_VIEW] ?: false,
+        preferSoftwareDecodingInGrid = prefs[Keys.PREFER_SOFTWARE_DECODING_IN_GRID] ?: false,
+        gridUseSurfaceView = prefs[Keys.GRID_USE_SURFACE_VIEW] ?: true,
         gridLiveBudget = (prefs[Keys.GRID_LIVE_BUDGET] ?: 4).coerceIn(0, 32),
         gridRotateIntervalSec = (prefs[Keys.GRID_ROTATE_INTERVAL_SEC] ?: 15).coerceIn(0, 120),
         fullscreenAutoMainStream = prefs[Keys.FULLSCREEN_AUTO_MAIN_STREAM] ?: true,

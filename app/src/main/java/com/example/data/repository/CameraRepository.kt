@@ -3,6 +3,7 @@ package com.example.data.repository
 import com.example.data.local.CameraDao
 import com.example.data.local.CameraEntity
 import com.example.model.deriveSubStreamUrl
+import com.example.model.normalizeStreamUrl
 import kotlinx.coroutines.flow.Flow
 
 class CameraRepository(private val cameraDao: CameraDao) {
@@ -20,8 +21,8 @@ class CameraRepository(private val cameraDao: CameraDao) {
     subRtspUrl: String = "",
   ): Result<Long> {
     val cleanName = name.trim()
-    val cleanUrl = rtspUrl.trim()
-    val cleanSub = subRtspUrl.trim()
+    val cleanUrl = normalizeStreamUrl(rtspUrl)
+    val cleanSub = normalizeStreamUrl(subRtspUrl)
     if (cleanName.isEmpty()) {
       return Result.failure(IllegalArgumentException("摄像头名称不能为空"))
     }
@@ -55,8 +56,8 @@ class CameraRepository(private val cameraDao: CameraDao) {
     subRtspUrl: String? = null,
   ): Result<Unit> {
     val cleanName = name.trim()
-    val cleanUrl = rtspUrl.trim()
-    val cleanSub = subRtspUrl?.trim()
+    val cleanUrl = normalizeStreamUrl(rtspUrl)
+    val cleanSub = subRtspUrl?.let { normalizeStreamUrl(it) }
     if (cleanName.isEmpty()) {
       return Result.failure(IllegalArgumentException("摄像头名称不能为空"))
     }
@@ -96,8 +97,8 @@ class CameraRepository(private val cameraDao: CameraDao) {
     enabled: Boolean = true,
   ): Result<Long> {
     val cleanName = name.trim().ifEmpty { "ONVIF 摄像头" }
-    val cleanUrl = rtspUrl.trim()
-    val cleanSub = subRtspUrl.trim()
+    val cleanUrl = normalizeStreamUrl(rtspUrl)
+    val cleanSub = normalizeStreamUrl(subRtspUrl)
     val cleanXAddr = onvifXAddr.trim()
     if (!isValidStreamUrl(cleanUrl)) {
       return Result.failure(IllegalArgumentException("未能获取有效的 RTSP 主码流地址"))
@@ -192,7 +193,9 @@ class CameraRepository(private val cameraDao: CameraDao) {
     replaceExisting: Boolean,
   ): Result<Int> {
     val valid =
-      entries.filter { it.name.trim().isNotEmpty() && isValidStreamUrl(it.rtspUrl.trim()) }
+      entries
+        .map { it.copy(rtspUrl = normalizeStreamUrl(it.rtspUrl)) }
+        .filter { it.name.trim().isNotEmpty() && isValidStreamUrl(it.rtspUrl) }
     if (valid.isEmpty()) {
       return Result.failure(IllegalArgumentException("未检测到有效的摄像头配置"))
     }
@@ -208,7 +211,7 @@ class CameraRepository(private val cameraDao: CameraDao) {
           sortOrder = baseOrder + idx,
           enabled = entry.enabled,
           useTcp = entry.useTcp,
-          subRtspUrl = deriveSubStreamUrl(entry.rtspUrl.trim()) ?: "",
+          subRtspUrl = deriveSubStreamUrl(entry.rtspUrl) ?: "",
         )
       }
     cameraDao.insertCameras(entities)

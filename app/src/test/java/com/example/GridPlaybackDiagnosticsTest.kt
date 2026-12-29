@@ -39,11 +39,14 @@ class GridPlaybackDiagnosticsTest {
   }
 
   @Test
-  fun gridRenderStaysOptInButSoftwareDecodeIsDefaultForLargeGrids() {
+  fun gridRenderDefaultsToSurfaceViewAndHardwareDecode() {
     val defaults = MonitorSettings()
-    assertFalse("TextureView must stay the default grid renderer", defaults.gridUseSurfaceView)
     assertTrue(
-      "software decode must default on: TV HW decoder concurrency (2-4) starves 15-camera grids",
+      "SurfaceView must be the default grid renderer to cut composition overhead",
+      defaults.gridUseSurfaceView,
+    )
+    assertFalse(
+      "software decode must default off: it saturated cheap TV boxes on 4+ streams",
       defaults.preferSoftwareDecodingInGrid,
     )
     assertEquals(

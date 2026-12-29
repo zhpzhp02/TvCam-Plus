@@ -1,4 +1,14 @@
-# 局域网监控 TV（TvCam）
+# 局域网监控 TV（TvCam）· 增强分支（TvCam-Plus）
+
+> **原项目：[Denrusn/TvCam](https://github.com/Denrusn/TvCam)**（本仓库是它的个人优化分支，基于原项目 `bcd0edf` 修改，与原项目同名同功能，仅多了下列播放兼容性改进；所有界面与使用方式与原项目保持一致。）
+>
+> 原项目地址：<https://github.com/Denrusn/TvCam> ｜ 本分支仓库：<https://github.com/zhpzhp02/TvCam-Plus>
+
+本分支相对原项目的改动：
+- 多宫格**默认关闭「优先软件解码」**、**默认开启 SurfaceView 渲染**，减轻多路 H.264 并发时电视盒子的 CPU 与合成负担（开关仍在设置页，可手动改回）。
+- RTSP 地址里的密码含 `@`、`:` 等字符时自动做 percent-encode，不再出现 `2000` 解析/连接错误。
+- 主/子码流推导补齐 `.../main/av_stream` ↔ `.../sub/av_stream`（海康风格路径）。
+- 应用内更新检查与下载指向本分支仓库的 Releases。
 
 一款专为 **Android TV / 电视盒子** 打造的局域网 RTSP 网络摄像头多宫格监控应用，支持电视遥控器（D-Pad）全流程操作，并内置局域网 Web 实时监控与配置服务，手机/电脑扫码即可看画面、配地址、调排序、控电视。
 
@@ -54,7 +64,7 @@
 | **暖池（Warm Pool）** | 轮巡换批时不再销毁重建播放器，而是 `playWhenReady=false` 暂停保活（WARM 态），切回即时恢复，零重连、零解码器竞争。三态：LIVE（实时解码）、WARM（暂停保留最后一帧）、FROZEN（释放播放器显示快照）。 |
 | **轮巡节奏守卫** | 默认轮巡间隔 5s → **15s**（tinyCam 同款）；强制 `轮巡间隔 ≥ 连接超时 + 2s`，杜绝格子连不上就被换掉的重连风暴。 |
 | **预算自适应降级** | 检测到解码器初始化失败（`DECODER_INIT_FAILED`）自动降预算：1次→4路，≥2次→2路，切换布局复位。 |
-| **默认值回正** | 解码预算 6→4、轮巡 5s→15s、**多宫格优先软件解码默认开启**（H.264 软解无硬解 2–4 路并发上限，配合子码流 CPU 可控）。 |
+| **默认值回正** | 解码预算 6→4、轮巡 5s→15s；**默认关闭「多宫格优先软件解码」、默认开启 SurfaceView 渲染**（原项目默认软解 + TextureView，多路并发容易把电视盒子 CPU 跑满；两个开关仍在设置页保留，可在硬件不支持 SurfaceView 时手动切回）。 |
 | **ONVIF 快照刷新** | FROZEN 态且具备 ONVIF 能力的格子，每 10s 用 `GetSnapshotUri` 拉取 JPEG 刷新画面（300ms 错峰），比 RTSP 轮巡轻量数量级。 |
 | **主线程减负** | LIVE 快照抓取 3s→10s；StreamFrameHub JPEG 缓存 TTL 70ms→250ms。 |
 | **Web 无头解码收敛** | 并发上限 6→3 路；内存压力期间完全关闭。 |
@@ -98,7 +108,7 @@ TvCam/
 
 ## 快速使用
 
-1. 从 [Releases](https://github.com/Denrusn/TvCam/releases/latest) 下载最新 `LanCamTV-v*.apk` 安装到 Android TV 或电视盒子。
+1. 从 [Releases](https://github.com/zhpzhp02/TvCam-Plus/releases/latest) 下载最新 `LanCamTV-v*.apk` 安装到 Android TV 或电视盒子。
 2. 打开应用后，用手机扫描屏幕二维码或浏览器访问页面提示的 `http://<电视局域网IP>:18680`。
 3. 在网页端输入摄像头名称和 RTSP 地址（如 `rtsp://admin:123456@192.168.1.64:554/h264/ch1/main/av_stream`），保存后电视即刻加载画面。
 

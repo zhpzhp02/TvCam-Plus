@@ -24,6 +24,16 @@ private fun swapStreamToken(url: String, toSub: Boolean): String? {
     return streamRegex.replaceFirst(url, streamTo)
   }
 
+  // Generic Hikvision-style path: .../h264/ch1/main/av_stream <-> .../sub/av_stream.
+  val mainSubFrom = if (toSub) "main" else "sub"
+  val mainSubTo = if (toSub) "sub" else "main"
+  val mainSubRegex = Regex(
+    """(?<=/)${mainSubFrom}(?=/av_stream(?:[/?#]|$))""", RegexOption.IGNORE_CASE,
+  )
+  if (mainSubRegex.containsMatchIn(url)) {
+    return mainSubRegex.replaceFirst(url, mainSubTo)
+  }
+
   val channelFrom = if (toSub) "101" else "102"
   val channelTo = if (toSub) "102" else "101"
   val channelRegex =
