@@ -1,8 +1,8 @@
-# 局域网监控 TV（TvCam）· 增强分支（TvCam-Plus）
+# 局域网监控 TV（TvCam）· 增强分支（cam-for-tv）
 
 > **原项目：[Denrusn/TvCam](https://github.com/Denrusn/TvCam)**（本仓库是它的个人优化分支，基于原项目 `bcd0edf` 修改，与原项目同名同功能，仅多了下列播放兼容性改进；所有界面与使用方式与原项目保持一致。）
 >
-> 原项目地址：<https://github.com/Denrusn/TvCam> ｜ 本分支仓库：<https://github.com/zhpzhp02/TvCam-Plus>
+> 原项目地址：<https://github.com/Denrusn/TvCam> ｜ 本分支仓库：<https://github.com/zhpzhp02/cam-for-tv>
 
 本分支相对原项目的改动：
 - 多宫格**默认关闭「优先软件解码」**、**默认开启 SurfaceView 渲染**，减轻多路 H.264 并发时电视盒子的 CPU 与合成负担（开关仍在设置页，可手动改回）。
@@ -108,7 +108,7 @@ TvCam/
 
 ## 快速使用
 
-1. 从 [Releases](https://github.com/zhpzhp02/TvCam-Plus/releases/latest) 下载最新 `LanCamTV-v*.apk` 安装到 Android TV 或电视盒子。
+1. 从 [Releases](https://github.com/zhpzhp02/cam-for-tv/releases/latest) 下载最新 `LanCamTV-v*.apk` 安装到 Android TV 或电视盒子。
 2. 打开应用后，用手机扫描屏幕二维码或浏览器访问页面提示的 `http://<电视局域网IP>:18680`。
 3. 在网页端输入摄像头名称和 RTSP 地址（如 `rtsp://admin:123456@192.168.1.64:554/h264/ch1/main/av_stream`），保存后电视即刻加载画面。
 

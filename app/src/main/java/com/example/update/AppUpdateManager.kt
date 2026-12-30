@@ -72,10 +72,10 @@ sealed interface UpdateUiState {
 
 object AppUpdateManager {
 
-  const val DEFAULT_RELEASES_API = "https://api.github.com/repos/zhpzhp02/TvCam-Plus/releases/latest"
+  const val DEFAULT_RELEASES_API = "https://api.github.com/repos/zhpzhp02/cam-for-tv/releases/latest"
   const val DEFAULT_UPDATE_MANIFEST_URL =
-    "https://github.com/zhpzhp02/TvCam-Plus/releases/latest/download/update.json"
-  const val DEFAULT_WEB_LATEST_URL = "https://github.com/zhpzhp02/TvCam-Plus/releases/latest"
+    "https://github.com/zhpzhp02/cam-for-tv/releases/latest/download/update.json"
+  const val DEFAULT_WEB_LATEST_URL = "https://github.com/zhpzhp02/cam-for-tv/releases/latest"
   const val MIRROR_MODE_DIRECT = "direct"
 
   // Verified mainland-China reachable GitHub release proxies (tested against TvCam releases)
@@ -323,11 +323,11 @@ object AppUpdateManager {
           versionCode = null,
           releaseName = "局域网监控 TV $tag",
           releaseNotes = "检测到新版本 $tag，点击立即更新下载安装。",
-          apkDownloadUrl = "https://github.com/zhpzhp02/TvCam-Plus/releases/download/$tag/$apkName",
+          apkDownloadUrl = "https://github.com/zhpzhp02/cam-for-tv/releases/download/$tag/$apkName",
           assetApiUrl = "",
           assetName = apkName,
           assetSizeBytes = 0L,
-          htmlUrl = "https://github.com/zhpzhp02/TvCam-Plus/releases/tag/$tag",
+          htmlUrl = "https://github.com/zhpzhp02/cam-for-tv/releases/tag/$tag",
         )
       } finally {
         conn.disconnect()
